@@ -1,0 +1,24 @@
+[build]
+  command   = "npm run build"
+  publish   = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Redirige tout vers index.html pour le routing SPA
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# Préfixe propre pour toutes les Netlify Functions
+[[redirects]]
+  from   = "/api/*"
+  to     = "/.netlify/functions/:splat"
+  status = 200
+  force  = true
+
+# Fonction planifiée : recalcule les points toutes les 15 min
+[functions."score-predictions"]
+  schedule = "*/15 * * * *"
